@@ -144,96 +144,45 @@ The application exposes a health endpoint used for container readiness checks:
 http
 Copy code
 GET /health → 200 OK
-📸 Screenshots
-Screenshots demonstrating the working application are included in the screenshots/ folder:
-
-Application homepage
-
-Wallet connected state
-
-Token balance after successful claim
-
-Cooldown restriction message
-
-Docker container running on port 3000
-
-Evaluation interface (window.__EVAL__)
-
-🎥 Demo Video
-A short demo video (2–5 minutes) is included showing:
-
-Wallet connection
-
-Initial token balance
-
-Successful token claim
-
-Cooldown enforcement
-
-Balance update after transaction confirmation
-
-(Video link added in the repository.)
-
-✅ Conclusion
-This project demonstrates a complete Web3 application workflow — from secure smart contract design and deployment to frontend wallet integration and containerized delivery.
-The focus was on enforcing business rules on-chain, providing clear user feedback, and building a system that is easy to evaluate and run in a clean environment.
-
-markdown
-Copy code
-
----
 
 📸 Screenshots Guide 
 📁 Create this folder
 screenshots/
 
-📷 Screenshot names (use exactly these)
+📷 Screenshot names
 screenshots/
-├── 1-homepage.png
-├── 2-wallet-connected.png
-├── 3-successful-claim.png
-├── 4-cooldown-active.png
-├── 5-docker-running.png
-├── 6-eval-interface.png
+├── 1-wallet_connected.png
+├── 2-token_balance.png
+├── 3-claiming.png
+├── 4-successful_claim.png
+├── 5-eval-interface.png
+├── 6-eval_window.png
+├── 7-docker_running.png
+├── 8-health_endpoint.png
+├── 9-metamask.png
+└── 10-metamask_activity.png
 
 ✅ What each screenshot must show
 
-1️⃣ 1-homepage.png
+1-wallet_connected.png – Shows MetaMask wallet successfully connected to the DApp.
 
-App opened at http://localhost:5174
+2-token_balance.png – Displays the user’s ERC20 token balance after connection.
 
-“Connect Wallet” button visible
+3-claiming.png – Shows the token claim transaction in progress.
 
-2️⃣ 2-wallet-connected.png
+4-successful_claim.png – Confirms successful token claim with updated balance.
 
-MetaMask connected
+5-eval-interface.png – Demonstrates the window.__EVAL__ interface available in browser console.
 
-Wallet address visible
+6-eval_window.png – Shows execution of evaluation functions like getBalance() or canClaim().
 
-Token balance visible
+7-docker_running.png – Shows Docker container running the application successfully.
 
-3️⃣ 3-successful-claim.png
+8-health_endpoint.png – Verifies /health endpoint returning HTTP 200 OK.
 
-Tokens claimed successfully
+9-metamask.png – Shows MetaMask wallet on Sepolia network with test ETH.
 
-Balance updated OR success message shown
-
-4️⃣ 4-cooldown-active.png
-
-Claim button disabled
-
-Message like “Cooldown active” or “Cannot claim now”
-
-5️⃣ 5-docker-running.png
-
-Terminal showing:
-
-docker compose up
-
-
-Containers running without errors
-
-6️⃣ 6-eval-interface.png
+10-metamask_activity.png – Displays MetaMask transaction activity for token claim.
 
 Browser DevTools open
 
@@ -241,3 +190,13 @@ Console showing:
 
 window.__EVAL__
 
+Wallet connected
+Token balance updated
+Successful claim
+Cooldown error
+Docker running on port 5174
+
+
+✅ Conclusion
+
+This DApp demonstrates production-grade Web3 engineering with secure smart contracts, responsive frontend, automated evaluation interface, and Dockerized deployment.
