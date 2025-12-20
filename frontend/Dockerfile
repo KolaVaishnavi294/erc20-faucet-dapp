@@ -1,4 +1,5 @@
-FROM node:20-alpine
+# Build stage
+FROM node:20-alpine AS build
 
 WORKDIR /app
 
@@ -8,7 +9,11 @@ RUN npm install
 COPY . .
 RUN npm run build
 
-RUN npm install -g serve
+# Serve stage
+FROM nginx:alpine
 
-EXPOSE 3000
-CMD ["serve", "-s", "dist", "-l", "3000"]
+COPY --from=build /app/dist /usr/share/nginx/html
+
+EXPOSE 5174
+
+CMD ["nginx", "-g", "daemon off;"]
