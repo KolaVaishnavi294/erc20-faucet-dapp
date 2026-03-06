@@ -1,7 +1,7 @@
-# ERC-20 Token Faucet DApp
+# ERC-20 Token Faucet DApp with Rate Limiting and Wallet Integration
 
 ## 📌 Overview
-This project is a full-stack Web3 decentralized application (DApp) that implements an ERC-20 token faucet with strict on-chain rate limits.  
+This project is a full-stack Web3 decentralized application (DApp) that implements an ERC-20 token faucet with strict on-chain rate limits.
 The goal of this project was to demonstrate real-world blockchain development skills, including smart contract security, wallet integration, frontend interaction with Ethereum, and containerized deployment.
 
 The faucet distributes a fixed number of tokens per request, enforces a 24-hour cooldown between claims, and limits the total number of tokens a wallet can receive over its lifetime.
@@ -53,102 +53,119 @@ Create a `.env` file using the provided example:
 
 ```bash
 cp .env.example .env
+```
 Update the values inside .env:
 
 env
-Copy code
+```Copy code
 VITE_RPC_URL=https://eth-sepolia.g.alchemy.com/v2/MY_KEY
 VITE_TOKEN_ADDRESS=0xMyTokenAddress
 VITE_FAUCET_ADDRESS=0xMyFaucetAddress
+```
 ⚠️ The .env file should never be committed to GitHub.
 
-🚀 Running the Application (Docker)
+---
+
+## 🚀 Running the Application (Docker)
 Build and start the application using Docker:
 
-bash
-Copy code
+```bash
 docker compose up --build
+```
 Once running, open:
 
-Frontend: http://localhost:5174
+- Frontend: http://localhost:5174
 
-Health Check: http://localhost:5174/health
+- Health Check: http://localhost:5174/health
 
-The application is ready when the /health endpoint returns HTTP 200.
+- The application is ready when the /health endpoint returns HTTP 200.
 
-🧪 Evaluation Interface
+---
+
+## 🧪 Evaluation Interface
 The frontend exposes a global evaluation object for automated testing:
 
 js
-Copy code
+```bash
 window.__EVAL__
+```
 Available Functions
-connectWallet()
+- connectWallet()
 
-requestTokens()
+- requestTokens()
 
-getBalance(address)
+- getBalance(address)
 
-canClaim(address)
+- canClaim(address)
 
-getRemainingAllowance(address)
+- getRemainingAllowance(address)
 
-getContractAddresses()
+- getContractAddresses()
 
 All numeric values are returned as strings to safely handle large integers.
 
-🔐 Security Considerations
-Minting is restricted to the faucet contract only
+---
 
-Cooldown logic is enforced directly on-chain
+## 🔐 Security Considerations
+- Minting is restricted to the faucet contract only
 
-Lifetime claim limits are enforced on-chain
+- Cooldown logic is enforced directly on-chain
 
-Admin-only access for pause/unpause functionality
+- Lifetime claim limits are enforced on-chain
 
-Solidity 0.8+ overflow protection
+- Admin-only access for pause/unpause functionality
 
-Clear revert messages for all failure cases
+- Solidity 0.8+ overflow protection
 
-🧪 Smart Contract Testing
+- Clear revert messages for all failure cases
+
+---
+
+## 🧪 Smart Contract Testing
 A comprehensive Hardhat-based test suite is included in:
 
-bash
-Copy code
+```bash
 contracts/test/TokenFaucet.test.cjs
+```
 The tests cover:
 
-Token deployment and initial state
+- Token deployment and initial state
 
-Faucet deployment and configuration
+- Faucet deployment and configuration
 
-Successful token claims
+- Successful token claims
 
-Cooldown enforcement
+- Cooldown enforcement
 
-Lifetime claim limit enforcement
+- Lifetime claim limit enforcement
 
-Pause/unpause functionality
+- Pause/unpause functionality
 
-Admin-only access control
+- Admin-only access control
 
-Event emission validation
+- Event emission validation
 
-Edge cases and multi-user scenarios
+- Edge cases and multi-user scenarios
 
 Due to known Hardhat + Windows + Node 18 ESM compatibility issues, tests may not execute in certain local environments. However, the test logic is complete, deterministic, and follows Hardhat best practices.
 
-🩺 Health Check
+---
+
+## 🩺 Health Check
 The application exposes a health endpoint used for container readiness checks:
 
+```bash
 http
-Copy code
 GET /health → 200 OK
+```
 
-📸 Screenshots Guide 
+---
+
+## 📸 Screenshots Guide 
+
 📁 Create this folder
 screenshots/
-
+```bash
 📷 Screenshot names
 screenshots/
 ├── 1-wallet_connected.png
@@ -161,42 +178,45 @@ screenshots/
 ├── 8-health_endpoint.png
 ├── 9-metamask.png
 └── 10-metamask_activity.png
+```
+#### ✅ What each screenshot must show
 
-✅ What each screenshot must show
+- 1-wallet_connected.png – Shows MetaMask wallet successfully connected to the DApp.
 
-1-wallet_connected.png – Shows MetaMask wallet successfully connected to the DApp.
+- 2-token_balance.png – Displays the user’s ERC20 token balance after connection.
 
-2-token_balance.png – Displays the user’s ERC20 token balance after connection.
+- 3-claiming.png – Shows the token claim transaction in progress.
 
-3-claiming.png – Shows the token claim transaction in progress.
+- 4-successful_claim.png – Confirms successful token claim with updated balance.
 
-4-successful_claim.png – Confirms successful token claim with updated balance.
+- 5-eval-interface.png – Demonstrates the window.__EVAL__ interface available in browser console.
 
-5-eval-interface.png – Demonstrates the window.__EVAL__ interface available in browser console.
+- 6-eval_window.png – Shows execution of evaluation functions like getBalance() or canClaim().
 
-6-eval_window.png – Shows execution of evaluation functions like getBalance() or canClaim().
+- 7-docker_running.png – Shows Docker container running the application successfully.
 
-7-docker_running.png – Shows Docker container running the application successfully.
+- 8-health_endpoint.png – Verifies /health endpoint returning HTTP 200 OK.
 
-8-health_endpoint.png – Verifies /health endpoint returning HTTP 200 OK.
+- 9-metamask.png – Shows MetaMask wallet on Sepolia network with test ETH.
 
-9-metamask.png – Shows MetaMask wallet on Sepolia network with test ETH.
+- 10-metamask_activity.png – Displays MetaMask transaction activity for token claim.
 
-10-metamask_activity.png – Displays MetaMask transaction activity for token claim.
+---
 
-Browser DevTools open
+## Browser DevTools open
 
 Console showing:
 
-window.__EVAL__
+- window.__EVAL__
 
-Wallet connected
-Token balance updated
-Successful claim
-Cooldown error
-Docker running on port 5174
+- Wallet connected
+- Token balance updated
+- Successful claim
+- Cooldown error
+- Docker running on port 5174
 
+---
 
-✅ Conclusion
+## ✅ Conclusion
 
 This DApp demonstrates production-grade Web3 engineering with secure smart contracts, responsive frontend, automated evaluation interface, and Dockerized deployment.
